@@ -2,7 +2,7 @@
 import streamlit as st
 import pandas as pd
 import joblib
-import os
+from pathlib import Path
 
 # Page configuration
 st.set_page_config(
@@ -18,9 +18,12 @@ st.write("Enter passenger details to predict survival.")
 # Load model only once
 @st.cache_resource
 def load_model():
-    if not os.path.exists("model.joblib"):
+    model_path = Path(__file__).resolve().parent / "model.joblib"
+
+    if not model_path.is_file():
         raise FileNotFoundError("Model file not found.")
-    return joblib.load("model.joblib")
+
+    return joblib.load(model_path)
 
 try:
     model = load_model()
